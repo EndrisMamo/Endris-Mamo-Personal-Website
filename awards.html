@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Endris M. - Awards </title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <img class="jju-banner" src="assets/jju-header.png" alt="Jigjiga University">
+    <a class="site-name" href="index.html">Endris M.</a>
+  </div>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav">
+    <a href="index.html">About me...</a>
+    <a href="awards.html" class="active">Awards</a>
+    <a href="photos.html">Photos</a>
+    <a href="research.html">Research and Reviewing</a>
+    <a href="teaching.html">Teaching and Research/ Proje...</a>
+    <form class="search-form" onsubmit="return doSiteSearch(this);">
+      <input type="search" name="q" placeholder="Search..." aria-label="Search this page">
+      <button type="submit">⌕</button>
+    </form>
+  </nav>
+</header>
+
+<main class="page">
+  <h1 class="section-title">Awards / Certificates</h1>
+
+  <section class="content">
+    <ul class="square-list">
+      
+      <li><strong>M.Sc.</strong> in Information Science, Haramaya University <strong>(With Very Great Distinction)</strong></li>
+      <li><strong>B.Sc.</strong> in Information Technology, Jigjiga University <strong>(With Very Great Distinction)</strong></li>
+	  <li>Award for Best Coordinator of the Year <strong>(2016 Academic Year)</strong></li>
+      
+	  <li><strong>Certificates:</strong></li>
+	  <ul class="square-list">
+	  <li>Internet of Things (IoT) Level Certification</li>
+  
+     <li>Recognition for Outstanding Community Service Activities (2017 Academic Year)</li>
+      <li>Recognition for ICT Capacity Building Programs  (2017 Academic Year)</li>
+      <li>Higher Diploma Program (HDP)</li>
+      <li>Information Technology Support Service Level I</li>
+      <li>Advanced Hardware and Software Troubleshooting</li>
+      <li>Data Analysis and Management</li>
+      <li>Master Class for Teaching Online (ASU Online / Open edX, 2025)</li>
+      <li>e-SHE CE106 – Keeping Yourself Safe Online</li>
+      <li>e-SHE DS201 – Strategies for Successful Online Learning</li>
+      <li>5 Million Ethiopian Coders Initiative Certificates
+        <ul class="square-list">
+          <li>Programming Fundamentals</li>
+          <li>Data Analysis Fundamentals</li>
+          <li>Artificial Intelligence Fundamentals</li>
+          <li>Android Developer Fundamentals</li>
+		  </li>
+        </ul></ul>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">© 2026 Endris Mamo Mulate</footer>
+
+
+<script>
+function doSiteSearch(form) {
+  const q = form.q.value.trim();
+  if (!q) return false;
+  window.location.href = window.location.pathname.split('/').pop() + "?q=" + encodeURIComponent(q);
+  return false;
+}
+
+function clearHighlights(root) {
+  const marks = root.querySelectorAll("mark.search-highlight");
+  marks.forEach(mark => {
+    const text = document.createTextNode(mark.textContent);
+    mark.parentNode.replaceChild(text, mark);
+  });
+}
+
+function highlightText(node, query) {
+  if (!query || !node) return 0;
+  let count = 0;
+  const regex = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+
+  function walk(current) {
+    if (current.nodeType === 3) {
+      const value = current.nodeValue;
+      if (regex.test(value)) {
+        regex.lastIndex = 0;
+        const span = document.createElement("span");
+        span.innerHTML = value.replace(regex, '<mark class="search-highlight">$1</mark>');
+        count += (value.match(regex) || []).length;
+        current.parentNode.replaceChild(span, current);
+      }
+    } else if (
+      current.nodeType === 1 &&
+      !["SCRIPT", "STYLE", "INPUT", "BUTTON", "MARK"].includes(current.tagName)
+    ) {
+      Array.from(current.childNodes).forEach(walk);
+    }
+  }
+
+  walk(node);
+  return count;
+}
+
+function runPageSearch() {
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get("q") || "").trim();
+  if (!q) return;
+
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  clearHighlights(main);
+  const count = highlightText(main, q);
+
+  const notice = document.createElement("div");
+  notice.className = "search-notice";
+
+  if (count > 0) {
+    notice.innerHTML = 'Search found <strong>' + count + '</strong> result(s) for <strong>' + q + '</strong> on this page.';
+    const first = document.querySelector("mark.search-highlight");
+    if (first) {
+      setTimeout(() => first.scrollIntoView({behavior: "smooth", block: "center"}), 150);
+    }
+  } else {
+    notice.innerHTML = 'No result found for <strong>' + q + '</strong> on this page. Try another page or search terms like <strong>research</strong>, <strong>teaching</strong>, <strong>awards</strong>, <strong>Python</strong>, or <strong>AI</strong>.';
+  }
+
+  main.insertBefore(notice, main.firstChild);
+}
+
+document.addEventListener("DOMContentLoaded", runPageSearch);
+</script>
+
+<script>
+function toggleMenu(){
+  const nav = document.querySelector('.nav');
+  if(nav){ nav.classList.toggle('open'); }
+}
+</script>
+
+</body>
+</html>

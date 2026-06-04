@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Endris M. - Photos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <img class="jju-banner" src="assets/jju-header.png" alt="Jigjiga University">
+    <a class="site-name" href="index.html">Endris M.</a>
+  </div>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav">
+    <a href="index.html">About me...</a>
+    <a href="awards.html">Awards</a>
+    <a href="photos.html" class="active">Photos</a>
+    <a href="research.html">Research and Reviewing</a>
+    <a href="teaching.html">Teaching and Research/ Proje...</a>
+    <form class="search-form" onsubmit="return doSiteSearch(this);">
+      <input type="search" name="q" placeholder="Search..." aria-label="Search this page">
+      <button type="submit">⌕</button>
+    </form>
+  </nav>
+</header>
+
+
+
+<main class="page">
+  <h1 class="section-title">Photos</h1>
+
+  <div class="carousel">
+    <button class="prev" type="button" aria-label="Previous photo">&#10094;</button>
+
+  <div class="carousel-container">
+    <img class="slide active" src="assets/profile.jpg" alt="Endris Mamo Mulate professional headshot">
+
+    <img class="slide" src="assets/laptop.jpg" alt="Endris Mamo Mulate working with laptop">
+
+    <img class="slide" src="assets/photo2.jpg" alt="Endris Mamo Mulate at work">
+
+    <img class="slide" src="assets/photo3.jpg" alt="Endris Mamo Mulate research activities">
+</div>
+
+    <button class="next" type="button" aria-label="Next photo">&#10095;</button>
+  </div>
+</main>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(index){
+  if (!slides.length) return;
+  slides.forEach(slide => slide.classList.remove('active'));
+  slides[index].classList.add('active');
+}
+
+const nextButton = document.querySelector('.next');
+const prevButton = document.querySelector('.prev');
+
+if (nextButton && prevButton && slides.length) {
+  nextButton.addEventListener('click', () => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  });
+
+  prevButton.addEventListener('click', () => {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  });
+
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }, 4000);
+}
+</script>
+
+
+<footer class="footer">© 2026 Endris Mamo Mulate</footer>
+
+
+<script>
+function doSiteSearch(form) {
+  const q = form.q.value.trim();
+  if (!q) return false;
+  window.location.href = window.location.pathname.split('/').pop() + "?q=" + encodeURIComponent(q);
+  return false;
+}
+
+function clearHighlights(root) {
+  const marks = root.querySelectorAll("mark.search-highlight");
+  marks.forEach(mark => {
+    const text = document.createTextNode(mark.textContent);
+    mark.parentNode.replaceChild(text, mark);
+  });
+}
+
+function highlightText(node, query) {
+  if (!query || !node) return 0;
+  let count = 0;
+  const regex = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+
+  function walk(current) {
+    if (current.nodeType === 3) {
+      const value = current.nodeValue;
+      if (regex.test(value)) {
+        regex.lastIndex = 0;
+        const span = document.createElement("span");
+        span.innerHTML = value.replace(regex, '<mark class="search-highlight">$1</mark>');
+        count += (value.match(regex) || []).length;
+        current.parentNode.replaceChild(span, current);
+      }
+    } else if (
+      current.nodeType === 1 &&
+      !["SCRIPT", "STYLE", "INPUT", "BUTTON", "MARK"].includes(current.tagName)
+    ) {
+      Array.from(current.childNodes).forEach(walk);
+    }
+  }
+
+  walk(node);
+  return count;
+}
+
+function runPageSearch() {
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get("q") || "").trim();
+  if (!q) return;
+
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  clearHighlights(main);
+  const count = highlightText(main, q);
+
+  const notice = document.createElement("div");
+  notice.className = "search-notice";
+
+  if (count > 0) {
+    notice.innerHTML = 'Search found <strong>' + count + '</strong> result(s) for <strong>' + q + '</strong> on this page.';
+    const first = document.querySelector("mark.search-highlight");
+    if (first) {
+      setTimeout(() => first.scrollIntoView({behavior: "smooth", block: "center"}), 150);
+    }
+  } else {
+    notice.innerHTML = 'No result found for <strong>' + q + '</strong> on this page. Try another page or search terms like <strong>research</strong>, <strong>teaching</strong>, <strong>awards</strong>, <strong>Python</strong>, or <strong>AI</strong>.';
+  }
+
+  main.insertBefore(notice, main.firstChild);
+}
+
+document.addEventListener("DOMContentLoaded", runPageSearch);
+</script>
+
+<script>
+function toggleMenu(){
+  const nav = document.querySelector('.nav');
+  if(nav){ nav.classList.toggle('open'); }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Endris M. - Research and Reviewing</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-left">
+    <img class="jju-banner" src="assets/jju-header.png" alt="Jigjiga University">
+    <a class="site-name" href="index.html">Endris M.</a>
+  </div>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav">
+    <a href="index.html">About me...</a>
+    <a href="awards.html">Awards</a>
+    <a href="photos.html">Photos</a>
+    <a href="research.html" class="active">Research and Reviewing</a>
+    <a href="teaching.html">Teaching and Research/ Proje...</a>
+    <form class="search-form" onsubmit="return doSiteSearch(this);">
+      <input type="search" name="q" placeholder="Search..." aria-label="Search this page">
+      <button type="submit">⌕</button>
+    </form>
+  </nav>
+</header>
+
+<main class="page">
+  <h1 class="section-title">Research and Reviewing</h1>
+
+  <section class="content">
+    <p>Recent publications and research activities are listed below.</p>
+
+    <h2>Research (Peer-Reviewed Published)</h2>
+
+    <ul class="square-list">
+      <li>
+        Endris Mamo Mulate and Lawrence Abraham Gojeh (2020).
+        <strong>Current Status and Factors Affecting Knowledge Sharing Practices among Health Professionals in Hiwot Fana Specialized University Hospital in Ethiopia.</strong>
+        <em>Universal Journal of Management</em>, Volume 8, Issue 4, pp. 160–174.
+        <br>
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=SipUmnEAAAAJ&citation_for_view=SipUmnEAAAAJ:u-x6o8ySG0sC">View Publication</a>
+      </li>
+
+      <li>
+        Endris Mamo Mulate and Lawrence Abraham Gojeh (2020).
+        <strong>Prototype Knowledge Management Framework to Facilitate Knowledge Sharing Practices among Health Professionals and Patients in Hiwot Fana Specialized University Hospital in Ethiopia.</strong>
+        <em>European Academic Research</em>, Volume 8, Issue 7, pp. 4230–4264.
+        <br>
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=SipUmnEAAAAJ&citation_for_view=SipUmnEAAAAJ:u5HHmVD_uO8C">View Publication</a>
+      </li>
+
+      <li>
+        Endris Mamo Mulate (2020).
+        <strong>The Status of Knowledge Management Framework for Knowledge Sharing in Healthcare Sector: Challenges and Opportunities in Ethiopia: A Systematic Review.</strong>
+        <em>European Academic Research</em>, Volume 8, Issue 9, pp. 5313–5341.
+        <br>
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=SipUmnEAAAAJ&citation_for_view=SipUmnEAAAAJ:2osOgNQ5qMEC">View Publication</a>
+      </li>
+    </ul>
+
+    <h2>Research (Ongoing)</h2>
+
+    <ul class="square-list">
+      <li>AI-Based Book Recommender System for Addis Ababa University Digital Library.</li>
+      <li>Contribution of Emerging Technologies in Agricultural Value Chain: Artificial Intelligence, Internet of Things (IoT), Blockchain Technology, 5G Networks, and Data Analytics.</li>
+    </ul>
+
+    <h2>Professional Memberships</h2>
+    <p>To be updated.</p>
+
+    <h2>Research Article Reviewing</h2>
+    <p>To be updated.</p>
+  </section>
+</main>
+
+<footer class="footer">© 2026 Endris Mamo Mulate</footer>
+
+
+<script>
+function doSiteSearch(form) {
+  const q = form.q.value.trim();
+  if (!q) return false;
+  window.location.href = window.location.pathname.split('/').pop() + "?q=" + encodeURIComponent(q);
+  return false;
+}
+
+function clearHighlights(root) {
+  const marks = root.querySelectorAll("mark.search-highlight");
+  marks.forEach(mark => {
+    const text = document.createTextNode(mark.textContent);
+    mark.parentNode.replaceChild(text, mark);
+  });
+}
+
+function highlightText(node, query) {
+  if (!query || !node) return 0;
+  let count = 0;
+  const regex = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+
+  function walk(current) {
+    if (current.nodeType === 3) {
+      const value = current.nodeValue;
+      if (regex.test(value)) {
+        regex.lastIndex = 0;
+        const span = document.createElement("span");
+        span.innerHTML = value.replace(regex, '<mark class="search-highlight">$1</mark>');
+        count += (value.match(regex) || []).length;
+        current.parentNode.replaceChild(span, current);
+      }
+    } else if (
+      current.nodeType === 1 &&
+      !["SCRIPT", "STYLE", "INPUT", "BUTTON", "MARK"].includes(current.tagName)
+    ) {
+      Array.from(current.childNodes).forEach(walk);
+    }
+  }
+
+  walk(node);
+  return count;
+}
+
+function runPageSearch() {
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get("q") || "").trim();
+  if (!q) return;
+
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  clearHighlights(main);
+  const count = highlightText(main, q);
+
+  const notice = document.createElement("div");
+  notice.className = "search-notice";
+
+  if (count > 0) {
+    notice.innerHTML = 'Search found <strong>' + count + '</strong> result(s) for <strong>' + q + '</strong> on this page.';
+    const first = document.querySelector("mark.search-highlight");
+    if (first) {
+      setTimeout(() => first.scrollIntoView({behavior: "smooth", block: "center"}), 150);
+    }
+  } else {
+    notice.innerHTML = 'No result found for <strong>' + q + '</strong> on this page. Try another page or search terms like <strong>research</strong>, <strong>teaching</strong>, <strong>awards</strong>, <strong>Python</strong>, or <strong>AI</strong>.';
+  }
+
+  main.insertBefore(notice, main.firstChild);
+}
+
+document.addEventListener("DOMContentLoaded", runPageSearch);
+</script>
+
+<script>
+function toggleMenu(){
+  const nav = document.querySelector('.nav');
+  if(nav){ nav.classList.toggle('open'); }
+}
+</script>
+
+</body>
+</html>
